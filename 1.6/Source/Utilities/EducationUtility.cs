@@ -77,6 +77,10 @@ public static class EducationUtility
     {
         return def.HasComp(typeof(CompSchoolDesk));
     }
+
+    // wrapper for PawnCanStartOrContinueGathering - allows slaves to teach and attend
+    // did this instead of harmony on PawnCanStartOrContinueGathering so as to have smaller footprint - nox
+
     public static bool PawnCanAttendGathering(Pawn pawn)
     {
         if (pawn.IsSlaveOfColony)
