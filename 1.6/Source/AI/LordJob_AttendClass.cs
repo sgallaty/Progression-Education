@@ -33,7 +33,7 @@ public class LordJob_AttendClass : LordJob
     {
         foreach (var member in studyGroup.students
                      .Append(studyGroup.teacher)
-                     .Where(m => GatheringsUtility.PawnCanStartOrContinueGathering(m)
+                     .Where(m => EducationUtility.PawnCanAttendGathering(m)
                                  && m.CurJob?.def != DefsOf.PE_RingBell
                                  && (studyGroup.classroom.interruptJobs
                                      || CanInterruptJob(m)))
@@ -184,7 +184,7 @@ public class LordJob_AttendClass : LordJob
             return;
         }
 
-        if (!GatheringsUtility.PawnCanStartOrContinueGathering(studyGroup.teacher))
+        if (!EducationUtility.PawnCanAttendGathering(studyGroup.teacher))
         {
             EducationLog.Message($"LordJob_AttendClass.LordJobTick Class '{studyGroup.className}' is being cancelled: teacher is unavailable.");
             lord.ReceiveMemo(MemoClassCancelledTeacherIncapacitated);
@@ -231,7 +231,7 @@ public class LordJob_AttendClass : LordJob
 
             var studentRole = studyGroup.GetStudentRole();
             foreach (var student in studyGroup.students
-                         .Where(s => !GatheringsUtility.PawnCanStartOrContinueGathering(s)
+                         .Where(s => !EducationUtility.PawnCanAttendGathering(s)
                                      && s.GetLord() == null))
             {
                 if (!studentRole.CanAcceptPawn(student).Accepted)

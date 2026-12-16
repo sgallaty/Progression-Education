@@ -289,7 +289,7 @@ public class StudyGroup : IExposable, ILoadReferenceable, IRenameable
 
     public bool IsStudentPresentAndAttending(Pawn student)
     {
-        if (!GatheringsUtility.PawnCanStartOrContinueGathering(student))
+        if (!EducationUtility.PawnCanAttendGathering(student))
         {
             return false;
         }

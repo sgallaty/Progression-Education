@@ -77,4 +77,19 @@ public static class EducationUtility
     {
         return def.HasComp(typeof(CompSchoolDesk));
     }
+    public static bool PawnCanAttendGathering(Pawn pawn)
+    {
+        if (pawn.IsSlaveOfColony)
+        {
+            // CanAttendClass: spawned, conscious, awake-enough, not drafted,
+            // no mental break, not deathresting, child or older
+            if (!pawn.CanAttendClass()) return false;
+            if (pawn.needs?.food is { Starving: true }) return false;
+            if (pawn.needs?.rest is { CurCategory: >= RestCategory.Exhausted }) return false;
+            if (pawn.health?.hediffSet is { } hs && hs.BleedRateTotal > 0f) return false;
+            return true;
+        }
+
+        return GatheringsUtility.PawnCanStartOrContinueGathering(pawn);
+    }
 }

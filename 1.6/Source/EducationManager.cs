@@ -269,7 +269,7 @@ public class EducationManager(World world) : WorldComponent(world)
             return;
         }
 
-        if (!GatheringsUtility.PawnCanStartOrContinueGathering(studyGroup.teacher))
+        if (!EducationUtility.PawnCanAttendGathering(studyGroup.teacher))
         {
             EducationLog.Message($"-> but {studyGroup.teacher.LabelShort} is unavailable. Suspending class.");
             studyGroup.Notify_TeacherUnavailable();

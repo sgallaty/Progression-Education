@@ -38,7 +38,7 @@ public class JobGiver_AttendClass : ThinkNode_JobGiver
 
     public override Job TryGiveJob(Pawn pawn)
     {
-        if (!GatheringsUtility.PawnCanStartOrContinueGathering(pawn))
+        if (!EducationUtility.PawnCanAttendGathering(pawn))
         {
             EducationLog.Message($"-> Pawn {pawn.LabelShort} cannot gather at this time. Returning null.");
             return null;

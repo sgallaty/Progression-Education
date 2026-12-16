@@ -77,7 +77,7 @@ public class JobDriver_AttendClass : JobDriver_LessonBase
 
     public override IEnumerable<Toil> MakeNewToils()
     {
-        this.FailOn(() => !GatheringsUtility.PawnCanStartOrContinueGathering(pawn));
+        this.FailOn(() => !EducationUtility.PawnCanAttendGathering(pawn));
         this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
         this.FailOn(() => pawn.mindState.duty.def != DefsOf.PE_AttendClassDuty);
         this.FailOn(IsFailOnLordChanged);

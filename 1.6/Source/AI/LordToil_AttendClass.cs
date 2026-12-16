@@ -45,7 +45,7 @@ public class LordToil_AttendClass(StudyGroup studyGroup) : LordToil
 
             foreach (var student in studyGroup.students
                          .Where(student =>
-                             GatheringsUtility.PawnCanStartOrContinueGathering(student)
+                             EducationUtility.PawnCanAttendGathering(student)
                              && student.CurJob is Job job
                              && job.GetCachedDriverDirect is not JobDriver_AttendClass
                              && (student.mindState.IsIdle || studyGroup.classroom.interruptJobs)))
@@ -80,7 +80,7 @@ public class LordToil_AttendClass(StudyGroup studyGroup) : LordToil
 
         foreach (var student in studyGroup.students)
         {
-            if (!GatheringsUtility.PawnCanStartOrContinueGathering(student))
+            if (!EducationUtility.PawnCanAttendGathering(student))
             {
                 lord.RemovePawn(student);
             }

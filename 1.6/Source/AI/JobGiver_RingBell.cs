@@ -10,7 +10,7 @@ public class JobGiver_RingBell : ThinkNode_JobGiver
 {
     public override Job TryGiveJob(Pawn pawn)
     {
-        if (!GatheringsUtility.PawnCanStartOrContinueGathering(pawn))
+        if (!EducationUtility.PawnCanAttendGathering(pawn))
         {
             return null;
         }
